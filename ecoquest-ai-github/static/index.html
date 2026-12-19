@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoQuest AI – Gamified Green Education Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- AUTH / LANDING VIEW -->
+  <section id="auth-view" class="auth-shell">
+    <div class="auth-hero">
+      <div class="brand-badge">
+        <span class="brand-leaf">🌿</span>
+        <span>EcoQuest AI</span>
+        <span class="pill-tag">Gamified Green Education</span>
+      </div>
+
+      <h1>Turn Everyday Green Actions Into Verified Campus Impact.</h1>
+      <p class="hero-lead">
+        Complete daily eco-challenges, verify your real-world photos with Python Computer Vision,
+        battle rival colleges on the live leaderboard, and master climate science with AI-generated quizzes.
+      </p>
+
+      <div class="hero-metrics-grid" id="landing-stats">
+        <div class="hero-stat-card">
+          <span class="stat-value" id="landing-co2">-- kg</span>
+          <span class="stat-label">CO₂ Offset Verified</span>
+        </div>
+        <div class="hero-stat-card">
+          <span class="stat-value" id="landing-students">--</span>
+          <span class="stat-label">Active EcoWarriors</span>
+        </div>
+        <div class="hero-stat-card">
+          <span class="stat-value" id="landing-colleges">--</span>
+          <span class="stat-label">Competing Colleges</span>
+        </div>
+      </div>
+
+      <div class="hero-features-list">
+        <div class="hero-feat-item">
+          <span class="feat-icon">📸</span>
+          <div>
+            <strong>AI Photo Verification</strong>
+            <p>Python CV + scikit-learn classifies foliage, recycling, cycling, solar &amp; compost proof photos.</p>
+          </div>
+        </div>
+        <div class="hero-feat-item">
+          <span class="feat-icon">🏫</span>
+          <div>
+            <strong>College-vs-College Arena</strong>
+            <p>Every verified quest boosts your campus rank in real-time inter-college sustainability wars.</p>
+          </div>
+        </div>
+        <div class="hero-feat-item">
+          <span class="feat-icon">🧠</span>
+          <div>
+            <strong>AI-Generated Eco Quizzes</strong>
+            <p>Dynamic quantitative carbon &amp; climate quizzes with instant scientific explanations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-card-wrap">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-auth-tab="login" type="button">Student Login</button>
+          <button class="auth-tab" data-auth-tab="admin" type="button">Admin Login</button>
+        </div>
+
+        <!-- Student Login Form -->
+        <form id="login-form" class="auth-form active">
+          <h2>Welcome back, EcoWarrior</h2>
+          <p class="form-sub">Sign in to continue your green streak and campus quests.</p>
+
+          <div class="field">
+            <label for="login-email">Student Email</label>
+            <input id="login-email" type="email" required placeholder="maya@ecoquest.edu" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required placeholder="Enter password" />
+          </div>
+
+          <div id="login-error" class="form-error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-full">Sign In as Student</button>
+
+          <button type="button" id="open-register-btn" class="btn btn-outline btn-full" style="margin-top: 10px;">
+            ✨ Create New Account
+          </button>
+
+          <div class="demo-divider"><span>or explore instantly</span></div>
+          <button type="button" id="demo-login-btn" class="btn btn-outline btn-full">
+            ⚡ 1-Click Demo Student Login (Maya Lin)
+          </button>
+        </form>
+
+        <!-- Student Registration Form -->
+        <form id="register-form" class="auth-form">
+          <h2>Create New Account</h2>
+          <p class="form-sub">Join your college squad to earn EcoPoints and unlock green badges.</p>
+
+          <div class="field">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" type="text" required placeholder="e.g. Priya Sharma" />
+          </div>
+          <div class="field">
+            <label for="reg-email">Student Email</label>
+            <input id="reg-email" type="email" required placeholder="priya@college.edu" />
+          </div>
+          <div class="field">
+            <label for="reg-password">Password (min 6 chars)</label>
+            <input id="reg-password" type="password" minlength="6" required placeholder="Create a strong password" />
+          </div>
+          <div class="field">
+            <label for="reg-college">Select College</label>
+            <select id="reg-college">
+              <option value="">Loading colleges...</option>
+            </select>
+          </div>
+          <div class="field hidden" id="new-college-wrap">
+            <label for="reg-new-college">New College Name</label>
+            <input id="reg-new-college" type="text" placeholder="Enter your college or university name" />
+          </div>
+          <div class="field">
+            <label for="reg-dept">Department / Major</label>
+            <input id="reg-dept" type="text" placeholder="e.g. Computer Science" />
+          </div>
+
+          <div id="register-error" class="form-error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-full">Create Student Account (+50 Bonus Pts)</button>
+          <button type="button" id="back-to-login-btn" class="link-btn" style="display:block; margin: 14px auto 0;">
+            ← Back to Student Login
+          </button>
+        </form>
+
+        <!-- Admin Login Form -->
+        <form id="admin-login-form" class="auth-form">
+          <h2>Administrator Portal</h2>
+          <p class="form-sub">Sign in to manage students, colleges, and moderate AI photo verifications.</p>
+
+          <div class="field">
+            <label for="admin-email">Admin Email</label>
+            <input id="admin-email" type="email" required placeholder="admin@ecoquest.edu" />
+          </div>
+          <div class="field">
+            <label for="admin-password">Admin Password</label>
+            <input id="admin-password" type="password" required placeholder="Enter admin password" />
+          </div>
+
+          <div id="admin-error" class="form-error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-full">🛡️ Sign In as Administrator</button>
+
+          <div class="demo-divider"><span>or quick admin access</span></div>
+          <button type="button" id="demo-admin-btn" class="btn btn-outline btn-full">
+            ⚡ 1-Click Demo Admin Login
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <span class="brand-leaf">🌿</span>
+          <div>
+            <strong>EcoQuest AI</strong>
+            <small>Green EdTech</small>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏡</span><span>Student Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="challenges">
+          <span class="nav-icon">📸</span><span>Challenges &amp; AI Verify</span>
+        </button>
+        <button class="nav-item" data-view="impact">
+          <span class="nav-icon">🌍</span><span>Impact Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="leaderboard">
+          <span class="nav-icon">🏆</span><span>Leaderboards &amp; Colleges</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">🧠</span><span>AI Eco Quizzes</span>
+        </button>
+        <button class="nav-item" data-view="rewards">
+          <span class="nav-icon">🎖️</span><span>Badges &amp; Rewards</span>
+        </button>
+        <button id="nav-admin-btn" class="nav-item hidden" data-view="admin">
+          <span class="nav-icon">🛡️</span><span>Admin Control Panel</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="avatar-circle" id="sidebar-avatar">ML</div>
+          <div class="user-mini-info">
+            <strong id="sidebar-name">Student</strong>
+            <small id="sidebar-college">College</small>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-full btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+          <div>
+            <h1 id="view-title" class="view-title">Student Dashboard</h1>
+            <p id="view-subtitle" class="view-subtitle">Your daily green progress and campus standing</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="system-status-btn" class="status-pill" type="button" title="Backend &amp; Firebase Status">
+            <span class="status-dot"></span>
+            <span id="status-pill-text">System Ready</span>
+          </button>
+          <div class="points-pill">
+            <span>⚡</span>
+            <strong id="topbar-points">0</strong>
+            <span>pts</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-scroll">
+        <!-- VIEW 1: STUDENT DASHBOARD -->
+        <section id="view-dashboard" class="view-panel active">
+          <div class="welcome-banner">
+            <div class="welcome-copy">
+              <span class="level-chip" id="dash-level-chip">Level 1 · Seedling</span>
+              <h2 id="dash-greeting">Welcome back!</h2>
+              <p id="dash-college-banner">Representing your campus in the EcoQuest Cup</p>
+              <div class="xp-bar-wrap">
+                <div class="xp-bar-meta">
+                  <span id="dash-xp-label">0 pts</span>
+                  <span id="dash-xp-next">Next level</span>
+                </div>
+                <div class="progress-track">
+                  <div id="dash-xp-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="welcome-cta">
+              <button class="btn btn-light" data-goto="challenges">📸 Upload Eco Proof</button>
+              <button class="btn btn-outline-light" data-goto="quiz">🧠 Take AI Quiz</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon bg-emerald">⚡</div>
+              <div>
+                <span class="kpi-label">Total EcoPoints</span>
+                <strong class="kpi-value" id="kpi-points">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-amber">🔥</div>
+              <div>
+                <span class="kpi-label">Green Streak</span>
+                <strong class="kpi-value" id="kpi-streak">0 days</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-teal">🌿</div>
+              <div>
+                <span class="kpi-label">Personal CO₂ Saved</span>
+                <strong class="kpi-value" id="kpi-co2">0 kg</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-lime">🏆</div>
+              <div>
+                <span class="kpi-label">Global Student Rank</span>
+                <strong class="kpi-value" id="kpi-rank">#--</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-split">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Today's Featured Challenges</h3>
+                <button class="link-btn" data-goto="challenges">View all →</button>
+              </div>
+              <div id="dash-challenges-list" class="compact-list"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Recent AI-Verified Activity</h3>
+                <button class="link-btn" data-goto="challenges">Submit new →</button>
+              </div>
+              <div id="dash-recent-subs" class="compact-list"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Your Achievement Badges</h3>
+              <button class="link-btn" data-goto="rewards">Badges &amp; Rewards →</button>
+            </div>
+            <div id="dash-badges-strip" class="badges-strip"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DAILY CHALLENGES & AI PHOTO VERIFICATION -->
+        <section id="view-challenges" class="view-panel">
+          <div class="challenge-studio-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Daily Environmental Challenges</h3>
+                  <p class="panel-sub">Select a challenge below, then upload photo proof for AI verification.</p>
+                </div>
+                <span class="date-chip" id="challenges-date-chip">Today</span>
+              </div>
+              <div id="challenges-grid" class="challenges-grid"></div>
+            </div>
+
+            <div class="panel-card verify-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>AI Photo Verification Studio</h3>
+                  <p class="panel-sub">Python CV + scikit-learn verifies activity authenticity</p>
+                </div>
+              </div>
+
+              <form id="verify-form" class="verify-form">
+                <div class="field">
+                  <label for="verify-challenge-select">Selected Challenge</label>
+                  <select id="verify-challenge-select" required></select>
+                </div>
+
+                <div class="selected-challenge-tip" id="verify-challenge-tip">
+                  Select a challenge to see photo verification tips.
+                </div>
+
+                <div id="dropzone" class="dropzone" tabindex="0">
+                  <input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+                  <div id="dropzone-placeholder" class="dropzone-placeholder">
+                    <span class="upload-glyph">📷</span>
+                    <strong>Drop activity photo here or click to browse</strong>
+                    <small>Supports JPG, PNG, WEBP up to 10 MB</small>
+                  </div>
+                  <img id="photo-preview" class="photo-preview hidden" alt="Selected activity preview" />
+                </div>
+
+                <div class="field">
+                  <label for="verify-notes">Activity Caption / Campus Location (Optional)</label>
+                  <input id="verify-notes" type="text" placeholder="e.g. Planted a sapling behind Science Block" />
+                </div>
+
+                <button type="submit" id="verify-submit-btn" class="btn btn-primary btn-full">
+                  🤖 Analyze Photo &amp; Claim Points
+                </button>
+              </form>
+
+              <div id="ai-result-card" class="ai-result-card hidden"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Your Submission History</h3>
+            </div>
+            <div id="my-submissions-list" class="submissions-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ENVIRONMENTAL IMPACT DASHBOARD -->
+        <section id="view-impact" class="view-panel">
+          <div class="kpi-grid five-col">
+            <div class="kpi-card">
+              <div class="kpi-icon bg-emerald">☁️</div>
+              <div>
+                <span class="kpi-label">Platform CO₂ Offset</span>
+                <strong class="kpi-value" id="imp-co2">0 kg</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-teal">♻️</div>
+              <div>
+                <span class="kpi-label">Waste Diverted</span>
+                <strong class="kpi-value" id="imp-waste">0 kg</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-sky">💧</div>
+              <div>
+                <span class="kpi-label">Water Conserved</span>
+                <strong class="kpi-value" id="imp-water">0 L</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-lime">🌳</div>
+              <div>
+                <span class="kpi-label">Trees &amp; Saplings</span>
+                <strong class="kpi-value" id="imp-trees">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-amber">🚲</div>
+              <div>
+                <span class="kpi-label">Clean Commute</span>
+                <strong class="kpi-value" id="imp-commute">0 km</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-split">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>7-Day Verified CO₂ &amp; Action Trend</h3>
+              </div>
+              <div id="trend-chart-container" class="chart-box"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Verified Actions by Eco Category</h3>
+              </div>
+              <div id="category-chart-container" class="chart-box"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Live Campus Green Feed</h3>
+            </div>
+            <div id="impact-feed-list" class="compact-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: LEADERBOARD & COLLEGE-VS-COLLEGE COMPETITION -->
+        <section id="view-leaderboard" class="view-panel">
+          <div class="panel-card college-arena-card">
+            <div class="panel-header">
+              <div>
+                <h3>⚔️ College-vs-College Sustainability Cup</h3>
+                <p class="panel-sub">Live inter-collegiate standings powered by verified student actions</p>
+              </div>
+            </div>
+            <div id="college-competition-list" class="college-grid"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header leaderboard-controls">
+              <div>
+                <h3>🏅 Live Student Leaderboard</h3>
+                <p class="panel-sub">Top EcoWarriors ranked by EcoPoints &amp; verified impact</p>
+              </div>
+              <div class="filter-row">
+                <input id="lb-search" type="search" placeholder="Search student or college..." />
+                <select id="lb-college-filter">
+                  <option value="">All Colleges</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Student</th>
+                    <th>College</th>
+                    <th>Level</th>
+                    <th>Quests</th>
+                    <th>Streak</th>
+                    <th>CO₂ Saved</th>
+                    <th>EcoPoints</th>
+                  </tr>
+                </thead>
+                <tbody id="student-leaderboard-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: AI-GENERATED ENVIRONMENTAL QUIZZES -->
+        <section id="view-quiz" class="view-panel">
+          <div class="quiz-layout">
+            <div class="panel-card quiz-config-card">
+              <h3>🧠 AI Environmental Quiz Generator</h3>
+              <p class="panel-sub">
+                Every quiz is dynamically synthesized with fresh quantitative climate scenarios and sustainability challenges.
+              </p>
+              <form id="quiz-start-form" class="quiz-form-grid">
+                <div class="field">
+                  <label for="quiz-topic">Topic</label>
+                  <select id="quiz-topic"></select>
+                </div>
+                <div class="field">
+                  <label for="quiz-difficulty">Difficulty</label>
+                  <select id="quiz-difficulty">
+                    <option value="beginner">Beginner (15 pts/q)</option>
+                    <option value="intermediate" selected>Intermediate (20 pts/q)</option>
+                    <option value="advanced">Advanced (30 pts/q)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="quiz-count">Questions</label>
+                  <select id="quiz-count">
+                    <option value="3">3 Questions</option>
+                    <option value="5" selected>5 Questions</option>
+                    <option value="7">7 Questions</option>
+                  </select>
+                </div>
+                <div class="field quiz-btn-cell">
+                  <button type="submit" class="btn btn-primary btn-full">✨ Generate New AI Quiz</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="quiz-stage" class="panel-card quiz-stage">
+              <div class="empty-state">
+                <span class="empty-emoji">🌱</span>
+                <h4>Ready to test your green intelligence?</h4>
+                <p>Select a topic and difficulty above to generate a custom AI quiz and earn EcoPoints!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: BADGES & REWARDS -->
+        <section id="view-rewards" class="view-panel">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>🎖️ Achievement Badges</h3>
+                <p class="panel-sub" id="badges-summary-text">Unlock badges by completing quests, streaks, and quizzes</p>
+              </div>
+            </div>
+            <div id="all-badges-grid" class="badges-grid"></div>
+          </div>
+
+          <div class="dashboard-split">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>🎁 Eco Rewards Marketplace</h3>
+                  <p class="panel-sub">Redeem available EcoPoints for real-world sustainability perks</p>
+                </div>
+                <span class="points-chip">Available: <strong id="rewards-available-pts">0</strong> pts</span>
+              </div>
+              <div id="rewards-catalog-grid" class="rewards-grid"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>🎟️ Your Redeemed Vouchers</h3>
+              </div>
+              <div id="redemptions-list" class="compact-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: ADMIN CONTROL PANEL -->
+        <section id="view-admin" class="view-panel">
+          <div class="kpi-grid five-col">
+            <div class="kpi-card">
+              <div class="kpi-icon bg-emerald">🎓</div>
+              <div>
+                <span class="kpi-label">Enrolled Students</span>
+                <strong class="kpi-value" id="adm-kpi-students">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-teal">🏫</div>
+              <div>
+                <span class="kpi-label">Partner Colleges</span>
+                <strong class="kpi-value" id="adm-kpi-colleges">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-sky">📸</div>
+              <div>
+                <span class="kpi-label">Total Submissions</span>
+                <strong class="kpi-value" id="adm-kpi-subs">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-lime">✅</div>
+              <div>
+                <span class="kpi-label">AI Verified</span>
+                <strong class="kpi-value" id="adm-kpi-verified">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon bg-amber">⛔</div>
+              <div>
+                <span class="kpi-label">Rejected</span>
+                <strong class="kpi-value" id="adm-kpi-rejected">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-split">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>➕ Enroll New Student</h3>
+                  <p class="panel-sub">Add student accounts for participating colleges</p>
+                </div>
+              </div>
+              <form id="admin-add-student-form">
+                <div class="field">
+                  <label for="adm-stu-name">Full Name</label>
+                  <input id="adm-stu-name" type="text" required placeholder="e.g. Priya Sharma" />
+                </div>
+                <div class="field">
+                  <label for="adm-stu-email">Student Email</label>
+                  <input id="adm-stu-email" type="email" required placeholder="priya@college.edu" />
+                </div>
+                <div class="field">
+                  <label for="adm-stu-password">Temporary Password</label>
+                  <input id="adm-stu-password" type="password" minlength="6" required placeholder="Min 6 characters" />
+                </div>
+                <div class="field">
+                  <label for="adm-stu-college">College</label>
+                  <select id="adm-stu-college" required></select>
+                </div>
+                <div class="field">
+                  <label for="adm-stu-dept">Department</label>
+                  <input id="adm-stu-dept" type="text" placeholder="e.g. Environmental Science" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Enroll Student (+50 Bonus Pts)</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>🏫 Add Participating College</h3>
+                  <p class="panel-sub">Onboard a new campus to the Sustainability Cup</p>
+                </div>
+              </div>
+              <form id="admin-add-college-form">
+                <div class="field">
+                  <label for="adm-col-name">College / University Name</label>
+                  <input id="adm-col-name" type="text" required placeholder="e.g. National Green University" />
+                </div>
+                <div class="field">
+                  <label for="adm-col-city">City / Campus Location</label>
+                  <input id="adm-col-city" type="text" placeholder="e.g. Mumbai" />
+                </div>
+                <div class="field">
+                  <label for="adm-col-mascot">Mascot Emoji</label>
+                  <input id="adm-col-mascot" type="text" value="🌿" maxlength="4" />
+                </div>
+                <button type="submit" class="btn btn-outline btn-full">Add College to Cup</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>🔍 Photo Verification Moderation Queue</h3>
+                <p class="panel-sub">Review AI-classified activity submissions and manually override if needed</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Challenge</th>
+                    <th>AI Prediction</th>
+                    <th>Confidence</th>
+                    <th>Status</th>
+                    <th>Points</th>
+                    <th>Admin Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-submissions-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>📋 Enrolled Students Directory</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>College</th>
+                    <th>Department</th>
+                    <th>Verified</th>
+                    <th>EcoPoints</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-students-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- SYSTEM / FIREBASE DIAGNOSTICS MODAL -->
+  <div id="system-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙️ EcoQuest AI System &amp; Firebase Status</h3>
+        <button id="close-system-modal" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="system-modal-body" class="modal-body">Loading diagnostics...</div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
