@@ -3,6 +3,8 @@
 import os
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+
 IS_VERCEL = os.environ.get("VERCEL") == "1"
 
 if IS_VERCEL:
