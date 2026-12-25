@@ -3,14 +3,19 @@
 import os
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
-UPLOAD_DIR = BASE_DIR / "uploads"
+IS_VERCEL = os.environ.get("VERCEL") == "1"
+
+if IS_VERCEL:
+    RUNTIME_DIR = Path("/tmp/ecoquest")
+else:
+    RUNTIME_DIR = BASE_DIR
+
+DATA_DIR = RUNTIME_DIR / "data"
+UPLOAD_DIR = RUNTIME_DIR / "uploads"
 MODEL_DIR = BASE_DIR / "models"
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
 
 class Config:
